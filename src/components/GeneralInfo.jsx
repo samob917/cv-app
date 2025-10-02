@@ -27,9 +27,7 @@ function GeneralInfo() {
             setGeneralInfo(updatedInfo)
         } else {
             setEdit(true)
-        }
-        
-        
+        } 
     }
 
     return (
