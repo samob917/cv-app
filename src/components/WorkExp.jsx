@@ -1,10 +1,9 @@
 import { use, useState } from "react";
 import EditWorkExp from "./EditWorkExp";
 
-export default function WorkExp() {
+export default function WorkExp({locked}) {
     const [workExperience, setWorkExp] = useState([{id:0, jobDesc: "Job Title", duration:"2024-Present", desc:"I worked as a ...", editMode:false}])
     const [finalized, setFinalized] = useState(false)
-    console.log(workExperience)
 
 
     function editExp(e) {
@@ -33,7 +32,6 @@ export default function WorkExp() {
         } 
     }
     
-
     function removeExp(e) {
         const removeId = e.target.parentNode.id;
         console.log(removeId)
@@ -79,7 +77,7 @@ export default function WorkExp() {
                 )
             })}
             {!finalized && <button onClick={addExp}>Add Experience</button>}
-            <button onClick={() => setFinalized(!finalized)}>{finalized ? "Unfinalize" : "Finalize Work Experience"}</button>
+            {!locked && <button onClick={() => setFinalized(!finalized)}>{finalized ? "Unfinalize" : "Finalize Work Experience"}</button>}
         </section>
     )
 }
