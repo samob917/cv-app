@@ -1,82 +1,82 @@
 import { use, useState } from "react";
-import EditWorkExp from "./EditWorkExp";
+import EditEducation from "./EditEducation";
 
 export default function Education({locked}) {
-    const [workExperience, setWorkExp] = useState([{id:0, jobDesc: "Job Title", duration:"2024-Present", desc:"I worked as a ...", editMode:false}])
+    const [education, setEducation] = useState([{id:0, college: "State University", duration:"2020-2024", degrees:"Applied Math", editMode:false}])
     const [finalized, setFinalized] = useState(false)
 
 
-    function editExp(e) {
+    function editEdu(e) {
         console.log(e.target.parentNode.id)
-        let updatedExp = workExperience.filter((exp) => exp.id == e.target.parentNode.id)[0]
-        console.log(updatedExp)
-        if (updatedExp.editMode) {
-            let newTitle = document.getElementById("title")
+        let updatedEdu = education.filter((edu) => edu.id == e.target.parentNode.id)[0]
+        console.log(updatedEdu)
+        if (updatedEdu.editMode) {
+            let newCol = document.getElementById("college")
             let newDur = document.getElementById("dur")
-            let newDesc = document.getElementById("desc")
+            let newDeg = document.getElementById("degs")
             const updatedInfo = {
-                id: updatedExp.id,
-                jobDesc: newTitle.value ? newTitle.value : newTitle.placeholder,
+                id: updatedEdu.id,
+                college: newCol.value ? newCol.value : newCol.placeholder,
                 duration: newDur.value ? newDur.value : newDur.placeholder,
-                desc: newDesc.value ? newDesc.value : newDesc.placeholder,
+                degreees: newDeg.value ? newDeg.value : newDeg.placeholder,
                 editMode: false
             }
-            let newWorkExp = workExperience.filter((exp) => exp.id != e.target.parentNode.id)
-            newWorkExp.push(updatedInfo)
-            setWorkExp(newWorkExp)
+            let newEdu = education.filter((edu) => edu.id != e.target.parentNode.id)
+            newEdu.push(updatedInfo)
+            setEducation(newEdu)
         } else {
-            updatedExp.editMode = true
-            let newWorkExp = workExperience.filter((exp) => exp.id != e.target.parentNode.id)
-            newWorkExp.push(updatedExp)
-            setWorkExp(newWorkExp)
+            updatedEdu.editMode = true
+            let newEdu = education.filter((edu) => edu.id != e.target.parentNode.id)
+            newEdu.push(updatedEdu)
+            setEducation(newEdu)
         } 
     }
     
-    function removeExp(e) {
+    function removeEdu(e) {
         const removeId = e.target.parentNode.id;
         console.log(removeId)
-        let newWorkExp = workExperience
-        setWorkExp(newWorkExp.filter((exp) => exp.id != removeId))
+        let newEdu = education
+        setEducation(newEdu.filter((edu) => edu.id != removeId))
     }
 
 
-    function addExp() {
-        const title = prompt("Title")
+    function addEdu() {
+        const college = prompt("College")
         const dur = prompt("Duration")
-        const desc = prompt("Desc")
-        const newExp = {
-            jobDesc: title,
+        const degs = prompt("Degrees")
+        const newEdu = {
+            college: college,
             duration: dur,
-            desc: desc,
+            degrees: degs,
             id: crypto.randomUUID(),
             editMode: false
         }
-        setWorkExp([...workExperience, newExp])
+        setEducation([...education, newEdu])
     }
 
     return (
         <section>
-            <h1>Work Exp</h1>
-            {workExperience.map((exp) => {
+            <h1>Education</h1>
+            {education.map((edu) => {
                 return (
-                    exp.editMode ? (
-                    <div key={exp.id} id={exp.id}>
-                        <EditWorkExp title={exp.jobDesc} dur={exp.duration} desc={exp.desc}/> 
-                        {!finalized && <button onClick={editExp}>{exp.editMode ? "Finish Edits" : "Edit Experience"}</button>}
-                        {!finalized && <button onClick={removeExp}>Remove Experience</button>}
+                    edu.editMode ? (
+                    <div key={edu.id} id={edu.id}>
+                        <EditEducation college={edu.college} dur={edu.duration} degs={edu.degrees}/> 
+                        {!finalized && <button onClick={editEdu}>{edu.editMode ? "Finish Edits" : "Edit Experience"}</button>}
+                        {!finalized && <button onClick={removeEdu}>Remove Experience</button>}
                     </div>
                     ) : (
-                    <div key={exp.id} id={exp.id}>
-                        <h2>{exp.jobDesc}</h2>
-                        <h3>{exp.duration}</h3>
-                        <p>{exp.desc}</p>
-                        {!finalized && <button onClick={editExp}>{exp.editMode ? "Finish Edits" : "Edit Experience"}</button>}
-                        {!finalized && <button onClick={removeExp}>Remove Experience</button>}
+                    <div key={edu.id} id={edu.id}>
+                        <h2>{edu.college}</h2>
+                        <h3>{edu.duration}</h3>
+                        <p>{edu.degrees}</p>
+                        {!finalized && <button onClick={editEdu}>{edu.editMode ? "Finish Edits" : "Edit Experience"}</button>}
+                        {!finalized && <button onClick={removeEdu}>Remove Experience</button>}
                     </div>
                     )
                 )
             })}
-            {!finalized && <button onClick={addExp}>Add Experience</button>}
+            {!finalized && <button onClick={addEdu}>Add Experience</button>}
             {!locked && <button onClick={() => setFinalized(!finalized)}>{finalized ? "Unfinalize" : "Finalize Work Experience"}</button>}
         </section>
     )

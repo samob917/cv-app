@@ -18,7 +18,7 @@ function App() {
   return (
     <>
       <GeneralInfo />
-      <Education />
+      <Education locked={locked}/>
       <WorkExp locked={locked}/>
       <button onClick={clickLock}>{locked ? "Unlock" : "Lock"}</button>
     </>
