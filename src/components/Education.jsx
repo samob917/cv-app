@@ -18,7 +18,7 @@ export default function Education({locked}) {
                 id: updatedEdu.id,
                 college: newCol.value ? newCol.value : newCol.placeholder,
                 duration: newDur.value ? newDur.value : newDur.placeholder,
-                degreees: newDeg.value ? newDeg.value : newDeg.placeholder,
+                degrees: newDeg.value ? newDeg.value : newDeg.placeholder,
                 editMode: false
             }
             let newEdu = education.filter((edu) => edu.id != e.target.parentNode.id)
@@ -62,22 +62,22 @@ export default function Education({locked}) {
                     edu.editMode ? (
                     <div key={edu.id} id={edu.id}>
                         <EditEducation college={edu.college} dur={edu.duration} degs={edu.degrees}/> 
-                        {!finalized && <button onClick={editEdu}>{edu.editMode ? "Finish Edits" : "Edit Experience"}</button>}
-                        {!finalized && <button onClick={removeEdu}>Remove Experience</button>}
+                        {!finalized && <button onClick={editEdu}>{edu.editMode ? "Finish Edits" : "Edit Education"}</button>}
+                        {!finalized && <button onClick={removeEdu}>Remove Education</button>}
                     </div>
                     ) : (
                     <div key={edu.id} id={edu.id}>
                         <h2>{edu.college}</h2>
                         <h3>{edu.duration}</h3>
                         <p>{edu.degrees}</p>
-                        {!finalized && <button onClick={editEdu}>{edu.editMode ? "Finish Edits" : "Edit Experience"}</button>}
-                        {!finalized && <button onClick={removeEdu}>Remove Experience</button>}
+                        {!finalized && <button onClick={editEdu}>{edu.editMode ? "Finish Edits" : "Edit Education"}</button>}
+                        {!finalized && <button onClick={removeEdu}>Remove Education</button>}
                     </div>
                     )
                 )
             })}
             {!finalized && <button onClick={addEdu}>Add Experience</button>}
-            {!locked && <button onClick={() => setFinalized(!finalized)}>{finalized ? "Unfinalize" : "Finalize Work Experience"}</button>}
+            {!locked && <button onClick={() => setFinalized(!finalized)}>{finalized ? "Unfinalize" : "Finalize Education"}</button>}
         </section>
     )
 }

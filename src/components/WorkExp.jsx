@@ -6,6 +6,7 @@ export default function WorkExp({locked}) {
     const [finalized, setFinalized] = useState(false)
 
 
+
     function editExp(e) {
         console.log(e.target.parentNode.id)
         let updatedExp = workExperience.filter((exp) => exp.id == e.target.parentNode.id)[0]
